@@ -13,7 +13,13 @@ return new class extends Migration
     {
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('showtime_id')->constrained()->cascadeOnDelete();
+            $table->unsignedSmallInteger('number_seat');
+            $table->decimal('total_price', 8, 2);
+            $table->string('status')->default('confirmed'); // e.g., pending, confirmed
             $table->timestamps();
+            $table->index(['user_id', 'status']); // For faster queries on reservations
         });
     }
 

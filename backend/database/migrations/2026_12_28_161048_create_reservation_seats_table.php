@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('reservation_seats', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('reservation_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('showtime_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('seat_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
+            $table->unique(['showtime_id', 'seat_id']); // Ensure a seat is not double-booked for the same reservation
         });
     }
 

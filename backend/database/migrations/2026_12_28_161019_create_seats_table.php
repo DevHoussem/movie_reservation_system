@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('seats', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('screen_id')->constrained()->cascadeOnDelete();
+            $table->string('row',5);
+            $table->unsignedSmallInteger('number');
+            $table->string('type')->default('standard'); // e.g., standard, premium, VIP
             $table->timestamps();
+            $table->unique(['screen_id', 'row', 'number']); // Ensure unique seat numbers within a screen
         });
     }
 

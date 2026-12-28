@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('screens', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('cinema_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
+            $table->unsignedSmallInteger('capacity');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->unique(['cinema_id', 'name']); // Ensure unique screen names within a cinema
         });
     }
 

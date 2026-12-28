@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('genre_movie', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('genre_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('movie_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
+            $table->unique(['genre_id', 'movie_id']); // Ensure unique genre-movie pairs
         });
     }
 
